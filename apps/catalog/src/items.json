@@ -1,0 +1,25 @@
+[
+	{ "id": "1", "name": "Drill", "category": "Tools", "pricePerDay": 100 },
+	{
+		"id": "2",
+		"name": "Projector",
+		"category": "Eletronic",
+		"pricePerDay": 110
+	},
+	{
+		"id": "3",
+		"name": "Notebook",
+		"category": "Eletronic",
+		"pricePerDay": 120
+	},
+	{ "id": "4", "name": "Shovel", "category": "Tools", "pricePerDay": 130 },
+	{ "id": "5", "name": "Dress", "category": "Clothing", "pricePerDay": 140 },
+	{ "id": "6", "name": "Car", "category": "Auto", "pricePerDay": 150 },
+	{
+		"id": "7",
+		"name": "Microphone",
+		"category": "Eletronic",
+		"pricePerDay": 160
+	},
+	{ "id": "8", "name": "Screen", "category": "Eletronic", "pricePerDay": 170 }
+]

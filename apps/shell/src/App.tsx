@@ -1,11 +1,13 @@
+import { lazy, Suspense } from "react";
 import "./App.css";
+
+const CatalogApp = lazy(() => import("catalog/App"));
 
 const App = () => {
 	return (
-		<div className="content">
-			<h1>Rsbuild with React</h1>
-			<p>Start building amazing things with Rsbuild.</p>
-		</div>
+		<Suspense fallback="Loading...">
+			<CatalogApp />
+		</Suspense>
 	);
 };
 
