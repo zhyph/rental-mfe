@@ -1,0 +1,100 @@
+{
+  "id": "shell",
+  "name": "shell",
+  "metaData": {
+    "name": "shell",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "@rental/shell"
+    },
+    "remoteEntry": {
+      "name": "",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "shell",
+    "pluginVersion": "2.9.4",
+    "publicPath": "/rental-mfe/"
+  },
+  "shared": [
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "shell:react-dom",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/b.ee0639be85.js",
+            "static/js/async/y.363603fb43.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [],
+      "usedExports": [],
+      "fallback": ""
+    },
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "shell:react",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/e.e62f65a10a.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [],
+      "usedExports": [],
+      "fallback": ""
+    }
+  ],
+  "remotes": [
+    {
+      "entry": "https://zhyph.github.io/rental-mfe/catalog/mf-manifest.json",
+      "alias": "catalog",
+      "moduleName": "UNKNOWN",
+      "federationContainerName": "catalog",
+      "consumingFederationContainerName": "shell",
+      "usedIn": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "entry": "https://zhyph.github.io/rental-mfe/bookings/mf-manifest.json",
+      "alias": "bookings",
+      "moduleName": "UNKNOWN",
+      "federationContainerName": "bookings",
+      "consumingFederationContainerName": "shell",
+      "usedIn": [
+        "UNKNOWN"
+      ]
+    }
+  ],
+  "exposes": []
+}
