@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "tsc --noEmit && rsbuild build",
+		"build": "tsc --noEmit && rsbuild build && cp dist/index.html dist/404.html",
 		"dev": "rsbuild",
 		"preview": "rsbuild preview",
 		"test": "vitest run"

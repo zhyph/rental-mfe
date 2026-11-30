@@ -19,7 +19,8 @@ const loadBookings = loadApp<{ listOnly?: boolean }>("bookings/App");
 
 const App = () => {
 	return (
-		<BrowserRouter>
+		// "" in dev, "/rental-mfe" in production (trailing slash removed by Rsbuild).
+		<BrowserRouter basename={import.meta.env.ASSET_PREFIX || "/"}>
 			<header>
 				<nav aria-label="Main">
 					<NavLink to="/">Catalog</NavLink>

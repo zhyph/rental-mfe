@@ -1,0 +1,40 @@
+name: bookings
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/bookings/**"
+      - "packages/**"
+      - ".github/workflows/bookings.yml"
+  workflow_dispatch:
+
+# Every app deploys to the same gh-pages branch; queue deploys, never run two at once.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm --filter "@rental/bookings..." test
+      - run: pnpm --filter @rental/bookings build
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: apps/bookings/dist
+          destination_dir: bookings
+          # Keep the other apps' folders on gh-pages.
+          keep_files: true

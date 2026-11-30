@@ -25,5 +25,7 @@ export default defineConfig({
 			dts: false,
 		}),
 	],
+	// Production chunks are served from this app's folder on GitHub Pages.
+	output: { assetPrefix: "/rental-mfe/catalog/" },
 	server: { port: 3001, strictPort: true },
 });
