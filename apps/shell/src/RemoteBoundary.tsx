@@ -11,13 +11,24 @@ import {
 import styles from "./RemoteBoundary.module.css";
 
 type Props = { name: string; children: ReactNode };
-type State = { failed: boolean };
+type State = { failed: boolean; name: string };
 
 export class RemoteBoundary extends Component<Props, State> {
-	state: State = { failed: false };
+	state: State = { failed: false, name: this.props.name };
 
 	static getDerivedStateFromError(): Partial<State> {
 		return { failed: true };
+	}
+
+	// React reuses this instance when a route renders a different remote in the
+	// same position, so a failure belongs to the remote it happened to.
+	static getDerivedStateFromProps(
+		props: Props,
+		state: State,
+	): Partial<State> | null {
+		return props.name === state.name
+			? null
+			: { failed: false, name: props.name };
 	}
 
 	componentDidCatch(error: Error, info: ErrorInfo) {
@@ -54,6 +65,9 @@ type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 // The Suspense lives inside so this component commits (and keeps its lazy)
 // while the remote loads; state of a component that suspends before its first
 // commit is thrown away, which would create a new lazy() on every attempt.
+// The lazy is keyed by name: when a route puts another remote in this
+// position, React reuses the component, and the old lazy would keep rendering
+// the previous remote.
 export function Remote<P extends object>({
 	name,
 	load,
@@ -63,7 +77,13 @@ export function Remote<P extends object>({
 	load: Loader<P>;
 	props: P;
 }) {
-	const [LazyRemote] = useState(() => lazy(load));
+	const [current, setCurrent] = useState(() => ({ name, Lazy: lazy(load) }));
+	let LazyRemote = current.Lazy;
+	if (current.name !== name) {
+		const next = { name, Lazy: lazy(load) };
+		setCurrent(next);
+		LazyRemote = next.Lazy;
+	}
 	return (
 		<Suspense fallback={<Skeleton name={name} />}>
 			<LazyRemote {...props} />

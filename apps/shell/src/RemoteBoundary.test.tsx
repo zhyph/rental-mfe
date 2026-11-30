@@ -66,3 +66,43 @@ test("while a remote loads, a status names it", async () => {
 	await screen.findByText("catalog content");
 	expect(screen.queryByRole("status")).toBeNull();
 });
+
+const remote = (text: string) => () =>
+	Promise.resolve({ default: () => <p>{text}</p> });
+const loadCatalogOk = remote("catalog content");
+const loadBookingsOk = remote("bookings content");
+
+test("rendering another remote in the same position loads that remote", async () => {
+	const { rerender } = render(
+		<RemoteBoundary name="catalog">
+			<Remote name="catalog" load={loadCatalogOk} props={{}} />
+		</RemoteBoundary>,
+	);
+	await screen.findByText("catalog content");
+
+	rerender(
+		<RemoteBoundary name="bookings">
+			<Remote name="bookings" load={loadBookingsOk} props={{}} />
+		</RemoteBoundary>,
+	);
+	await screen.findByText("bookings content");
+	expect(screen.queryByText("catalog content")).toBeNull();
+});
+
+test("a failure does not carry over to another remote in the same position", async () => {
+	const failing = () => Promise.reject(new Error("manifest 404"));
+	const { rerender } = render(
+		<RemoteBoundary name="catalog">
+			<Remote name="catalog" load={failing} props={{}} />
+		</RemoteBoundary>,
+	);
+	await screen.findByRole("alert");
+
+	rerender(
+		<RemoteBoundary name="bookings">
+			<Remote name="bookings" load={loadBookingsOk} props={{}} />
+		</RemoteBoundary>,
+	);
+	await screen.findByText("bookings content");
+	expect(screen.queryByRole("alert")).toBeNull();
+});
