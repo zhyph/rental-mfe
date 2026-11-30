@@ -43,18 +43,24 @@ export class RemoteBoundary extends Component<Props, State> {
 	}
 }
 
-type Loader = () => Promise<{ default: ComponentType }>;
+type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 
 // React.lazy caches a rejected import forever, so a module-level lazy() never
 // recovers. Creating it per mount lets RemoteBoundary's Retry request it again.
 // The Suspense lives inside so this component commits (and keeps its lazy)
 // while the remote loads; state of a component that suspends before its first
 // commit is thrown away, which would create a new lazy() on every attempt.
-export function Remote({ load }: { load: Loader }) {
+export function Remote<P extends object>({
+	load,
+	props,
+}: {
+	load: Loader<P>;
+	props: P;
+}) {
 	const [LazyRemote] = useState(() => lazy(load));
 	return (
 		<Suspense fallback={<p>Loading...</p>}>
-			<LazyRemote />
+			<LazyRemote {...props} />
 		</Suspense>
 	);
 }

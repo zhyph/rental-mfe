@@ -38,7 +38,7 @@ test("Retry requests a failed lazy remote again", async () => {
 
 	render(
 		<RemoteBoundary name="catalog">
-			<Remote load={load} />
+			<Remote load={load} props={{}} />
 		</RemoteBoundary>,
 	);
 	await screen.findByRole("alert");

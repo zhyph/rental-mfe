@@ -6,13 +6,16 @@ import { Remote, RemoteBoundary } from "./RemoteBoundary";
 
 // loadRemote instead of import("catalog/App"): the bundler caches a failed
 // static remote import for the page's lifetime, so Retry could never recover.
-const loadApp = (id: string) => () =>
-	loadRemote<{ default: ComponentType }>(id).then((mod) => {
-		if (!mod) throw new Error(`${id} did not load`);
-		return mod;
-	});
+const loadApp =
+	<P extends object = object>(id: string) =>
+	() =>
+		loadRemote<{ default: ComponentType<P> }>(id).then((mod) => {
+			if (!mod) throw new Error(`${id} did not load`);
+			return mod;
+		});
 
 const loadCatalog = loadApp("catalog/App");
+const loadBookings = loadApp<{ listOnly?: boolean }>("bookings/App");
 
 const App = () => {
 	return (
@@ -20,6 +23,7 @@ const App = () => {
 			<header>
 				<nav aria-label="Main">
 					<NavLink to="/">Catalog</NavLink>
+					<NavLink to="/bookings">Bookings</NavLink>
 				</nav>
 				<p>Signed in as Demo</p>
 			</header>
@@ -28,8 +32,21 @@ const App = () => {
 					<Route
 						path="/"
 						element={
-							<RemoteBoundary name="catalog">
-								<Remote load={loadCatalog} />
+							<div className="panels">
+								<RemoteBoundary name="catalog">
+									<Remote load={loadCatalog} props={{}} />
+								</RemoteBoundary>
+								<RemoteBoundary name="bookings">
+									<Remote load={loadBookings} props={{}} />
+								</RemoteBoundary>
+							</div>
+						}
+					/>
+					<Route
+						path="/bookings"
+						element={
+							<RemoteBoundary name="bookings">
+								<Remote load={loadBookings} props={{ listOnly: true }} />
 							</RemoteBoundary>
 						}
 					/>

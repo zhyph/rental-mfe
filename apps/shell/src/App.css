@@ -19,3 +19,9 @@ nav {
 main {
 	padding: 1rem;
 }
+
+.panels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+	gap: 2rem;
+}

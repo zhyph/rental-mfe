@@ -11,6 +11,7 @@ export default defineConfig({
 			name: "shell",
 			remotes: {
 				catalog: "catalog@http://localhost:3001/mf-manifest.json",
+				bookings: "bookings@http://localhost:3002/mf-manifest.json",
 			},
 			shareStrategy: "loaded-first",
 			shared: {

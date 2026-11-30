@@ -1,5 +1,5 @@
+import { emit } from "@rental/events";
 import React from "react";
-import "./App.css";
 import itemsJ from "./items.json";
 
 type Item = {
@@ -14,7 +14,8 @@ const App = () => {
 	const [filter, setFilter] = React.useState("");
 
 	return (
-		<div className="content">
+		<section aria-labelledby="catalog-heading">
+			<h2 id="catalog-heading">Catalog</h2>
 			<label id="filter-label" htmlFor="filter-inp">
 				Filter
 			</label>
@@ -23,7 +24,7 @@ const App = () => {
 				value={filter}
 				onChange={(e) => setFilter(e.target.value)}
 			/>
-			<ul style={{ listStyle: "none" }}>
+			<ul>
 				{items
 					.filter(
 						({ name, category }) =>
@@ -32,11 +33,18 @@ const App = () => {
 					)
 					.map(({ id, name, category }) => (
 						<li key={id}>
-							Name: {name} Category: {category}
+							{name} ({category}){" "}
+							<button
+								type="button"
+								aria-label={`Book ${name}`}
+								onClick={() => emit("item:selected", { id, name })}
+							>
+								Book
+							</button>
 						</li>
 					))}
 			</ul>
-		</div>
+		</section>
 	);
 };
 
