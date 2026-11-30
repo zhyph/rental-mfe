@@ -8,9 +8,10 @@ on:
       - ".github/workflows/storybook.yml"
   workflow_dispatch:
 
-# Every app deploys to the same gh-pages branch; queue deploys, never run two at once.
+# One queue per app: a newer run of this app replaces an older pending one,
+# and never cancels another app's deploy (the deploy script handles races).
 concurrency:
-  group: gh-pages
+  group: pages-${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
@@ -31,10 +32,6 @@ jobs:
       - run: pnpm --filter @rental/ui test
       # Asset paths are relative, so the same build works under /rental-mfe/storybook/.
       - run: pnpm --filter @rental/ui build-storybook
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: packages/ui/storybook-static
-          destination_dir: storybook
-          # Keep the other apps' folders on gh-pages.
-          keep_files: true
+      - run: scripts/deploy-pages.sh packages/ui/storybook-static storybook
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

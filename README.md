@@ -56,7 +56,7 @@ This is a two-person-sized app, so splitting it is not about scale. It is a work
 
 What it buys:
 
-- **Independent deploys.** Each app has its own workflow with a path filter. A change in `apps/catalog` builds, tests and deploys only the catalog folder; the shell picks it up on the next page load without being rebuilt. All workflows share one concurrency group so two deploys never write to `gh-pages` at once, and each publishes only its own folder (`keep_files: true`).
+- **Independent deploys.** Each app has its own workflow with a path filter. A change in `apps/catalog` builds, tests and deploys only the catalog folder; the shell picks it up on the next page load without being rebuilt. Each app publishes only its own folder of `gh-pages` (`scripts/deploy-pages.sh`). Deploys of different apps can run at the same time: when another app pushed first, the script rebases (the folders never overlap) and retries. A shared concurrency group would have been simpler, but GitHub keeps only one pending run per group, so a push touching two apps would silently drop one deploy.
 - **Failure isolation.** A remote that is down or slow takes out one panel, not the page. `RemoteBoundary` (an error boundary) catches the failed load and offers Retry.
 - **Clear contracts.** Remotes never import each other. They agree on one TypeScript type, `EventMap` in `packages/events`; changing a payload there breaks the build of every app that uses it.
 

@@ -9,9 +9,10 @@ on:
       - ".github/workflows/catalog.yml"
   workflow_dispatch:
 
-# Every app deploys to the same gh-pages branch; queue deploys, never run two at once.
+# One queue per app: a newer run of this app replaces an older pending one,
+# and never cancels another app's deploy (the deploy script handles races).
 concurrency:
-  group: gh-pages
+  group: pages-${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
@@ -31,10 +32,6 @@ jobs:
       - run: pnpm check
       - run: pnpm --filter "@rental/catalog..." test
       - run: pnpm --filter @rental/catalog build
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: apps/catalog/dist
-          destination_dir: catalog
-          # Keep the other apps' folders on gh-pages.
-          keep_files: true
+      - run: scripts/deploy-pages.sh apps/catalog/dist catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
