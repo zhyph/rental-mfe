@@ -4,7 +4,7 @@ import { pluginReact } from "@rsbuild/plugin-react";
 import { dependencies } from "./package.json";
 
 // Docs: https://rsbuild.rs/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig({
 	plugins: [
 		pluginReact(),
 		pluginModuleFederation({
@@ -25,11 +25,13 @@ export default defineConfig(({ command }) => ({
 			dts: false,
 		}),
 	],
-	// Production chunks are served from this app's folder on GitHub Pages.
-	output: { assetPrefix: "/rental-mfe/bookings/" },
-	// No index.html in production: on Pages, /rental-mfe/bookings must fall
-	// through to the shell's 404.html (its /bookings route), not open this
-	// remote standalone. Dev keeps the standalone page on :3002.
-	tools: { htmlPlugin: command === "dev" },
+	html: { template: "./index.html", title: "Bookings remote - Rental Desk" },
+	output: {
+		// Production chunks are served from this app's folder on GitHub Pages.
+		assetPrefix: "/rental-mfe/bookings/",
+		// Keeps this app's class names apart from the shell's and the other
+		// remote's when all three render on one page (see the shell config).
+		cssModules: { localIdentName: "bookings__[local]-[hash:base64:6]" },
+	},
 	server: { port: 3002, strictPort: true },
-}));
+});

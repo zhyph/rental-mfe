@@ -1,3 +1,4 @@
+import { Button } from "@rental/ui";
 import {
 	Component,
 	type ComponentType,
@@ -7,6 +8,7 @@ import {
 	Suspense,
 	useState,
 } from "react";
+import styles from "./RemoteBoundary.module.css";
 
 type Props = { name: string; children: ReactNode };
 type State = { failed: boolean };
@@ -31,11 +33,13 @@ export class RemoteBoundary extends Component<Props, State> {
 	render() {
 		if (this.state.failed) {
 			return (
-				<div role="alert">
-					<p>{this.props.name} is unavailable</p>
-					<button type="button" onClick={this.retry}>
-						Retry
-					</button>
+				<div role="alert" className={styles.unavailable}>
+					<p className={styles.title}>{this.props.name} is unavailable</p>
+					<p className={styles.detail}>
+						This panel loads from a separately deployed app that did not
+						respond. The rest of the page still works.
+					</p>
+					<Button onClick={this.retry}>Retry</Button>
 				</div>
 			);
 		}
@@ -51,16 +55,34 @@ type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 // while the remote loads; state of a component that suspends before its first
 // commit is thrown away, which would create a new lazy() on every attempt.
 export function Remote<P extends object>({
+	name,
 	load,
 	props,
 }: {
+	name: string;
 	load: Loader<P>;
 	props: P;
 }) {
 	const [LazyRemote] = useState(() => lazy(load));
 	return (
-		<Suspense fallback={<p>Loading...</p>}>
+		<Suspense fallback={<Skeleton name={name} />}>
 			<LazyRemote {...props} />
 		</Suspense>
+	);
+}
+
+// Holds the panel's shape while the remote loads, so nothing jumps when it lands.
+function Skeleton({ name }: { name: string }) {
+	return (
+		<div role="status" className={styles.skeleton}>
+			<span className={styles.srOnly}>Loading {name}</span>
+			<div aria-hidden="true" className={styles.lines}>
+				<span className={styles.heading} />
+				<span />
+				<span />
+				<span />
+				<span />
+			</div>
+		</div>
 	);
 }

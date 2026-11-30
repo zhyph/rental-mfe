@@ -1,7 +1,7 @@
 import { loadRemote } from "@module-federation/enhanced/runtime";
 import type { ComponentType } from "react";
-import { BrowserRouter, NavLink, Route, Routes } from "react-router";
-import "./App.css";
+import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router";
+import styles from "./App.module.css";
 import { Remote, RemoteBoundary } from "./RemoteBoundary";
 
 // loadRemote instead of import("catalog/App"): the bundler caches a failed
@@ -17,38 +17,80 @@ const loadApp =
 const loadCatalog = loadApp("catalog/App");
 const loadBookings = loadApp<{ listOnly?: boolean }>("bookings/App");
 
+const navClass = ({ isActive }: { isActive: boolean }) =>
+	isActive ? `${styles.navLink} ${styles.active}` : styles.navLink;
+
 const App = () => {
 	return (
 		// "" in dev, "/rental-mfe" in production (trailing slash removed by Rsbuild).
 		<BrowserRouter basename={import.meta.env.ASSET_PREFIX || "/"}>
-			<header>
-				<nav aria-label="Main">
-					<NavLink to="/">Catalog</NavLink>
-					<NavLink to="/bookings">Bookings</NavLink>
-				</nav>
-				<p>Signed in as Demo</p>
+			<a href="#main" className={styles.skip}>
+				Skip to content
+			</a>
+			<header className={styles.header}>
+				<div className={styles.bar}>
+					<p className={styles.brand}>
+						<span className={styles.mark} aria-hidden="true" />
+						Rental Desk
+					</p>
+					<nav aria-label="Main" className={styles.nav}>
+						<NavLink to="/" end className={navClass}>
+							Catalog
+						</NavLink>
+						<NavLink to="/reservations" className={navClass}>
+							Reservations
+						</NavLink>
+					</nav>
+					<p className={styles.user}>
+						Signed in as <strong>Demo</strong>
+					</p>
+				</div>
 			</header>
-			<main>
+			<main id="main" className={styles.main}>
 				<Routes>
 					<Route
 						path="/"
 						element={
-							<div className="panels">
-								<RemoteBoundary name="catalog">
-									<Remote load={loadCatalog} props={{}} />
-								</RemoteBoundary>
-								<RemoteBoundary name="bookings">
-									<Remote load={loadBookings} props={{}} />
-								</RemoteBoundary>
-							</div>
+							<>
+								<h1 className={styles.srOnly}>Catalog and booking</h1>
+								<div className={styles.panels}>
+									<RemoteBoundary name="catalog">
+										<Remote name="catalog" load={loadCatalog} props={{}} />
+									</RemoteBoundary>
+									<RemoteBoundary name="bookings">
+										<Remote name="bookings" load={loadBookings} props={{}} />
+									</RemoteBoundary>
+								</div>
+							</>
 						}
 					/>
 					<Route
-						path="/bookings"
+						path="/reservations"
 						element={
-							<RemoteBoundary name="bookings">
-								<Remote load={loadBookings} props={{ listOnly: true }} />
-							</RemoteBoundary>
+							<>
+								<h1 className={styles.srOnly}>Reservations</h1>
+								<div className={styles.single}>
+									<RemoteBoundary name="bookings">
+										<Remote
+											name="bookings"
+											load={loadBookings}
+											props={{ listOnly: true }}
+										/>
+									</RemoteBoundary>
+								</div>
+							</>
+						}
+					/>
+					<Route
+						path="*"
+						element={
+							<div className={styles.notFound}>
+								<h1>Page not found</h1>
+								<p>
+									This address has no page.{" "}
+									<Link to="/">Go to the catalog</Link>.
+								</p>
+							</div>
 						}
 					/>
 				</Routes>

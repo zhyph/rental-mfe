@@ -38,7 +38,7 @@ test("Retry requests a failed lazy remote again", async () => {
 
 	render(
 		<RemoteBoundary name="catalog">
-			<Remote load={load} props={{}} />
+			<Remote name="catalog" load={load} props={{}} />
 		</RemoteBoundary>,
 	);
 	await screen.findByRole("alert");
@@ -46,4 +46,23 @@ test("Retry requests a failed lazy remote again", async () => {
 	fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 	await screen.findByText("catalog content");
 	expect(load).toHaveBeenCalledTimes(2);
+});
+
+test("while a remote loads, a status names it", async () => {
+	let resolve: (mod: { default: () => React.JSX.Element }) => void = () => {};
+	const load = () =>
+		new Promise<{ default: () => React.JSX.Element }>((r) => {
+			resolve = r;
+		});
+	render(
+		<RemoteBoundary name="catalog">
+			<Remote name="catalog" load={load} props={{}} />
+		</RemoteBoundary>,
+	);
+	expect((await screen.findByRole("status")).textContent).toBe(
+		"Loading catalog",
+	);
+	resolve({ default: () => <p>catalog content</p> });
+	await screen.findByText("catalog content");
+	expect(screen.queryByRole("status")).toBeNull();
 });

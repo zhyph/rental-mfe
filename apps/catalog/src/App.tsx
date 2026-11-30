@@ -1,50 +1,71 @@
 import { emit } from "@rental/events";
-import React from "react";
-import itemsJ from "./items.json";
+import { Button, Card, Input, Table } from "@rental/ui";
+import { useState } from "react";
+import styles from "./App.module.css";
+import items from "./items.json";
 
-type Item = {
-	id: string;
-	name: string;
-	category: string;
-	pricePerDay: number;
-};
+const price = new Intl.NumberFormat("en-US", {
+	style: "currency",
+	currency: "USD",
+	maximumFractionDigits: 0,
+});
 
 const App = () => {
-	const items: Item[] = itemsJ;
-	const [filter, setFilter] = React.useState("");
+	const [filter, setFilter] = useState("");
+	const query = filter.trim().toLowerCase();
+	const visible = items.filter(
+		({ name, category }) =>
+			name.toLowerCase().includes(query) ||
+			category.toLowerCase().includes(query),
+	);
+
+	const rows = visible.map(({ id, name, category, pricePerDay }) => ({
+		id,
+		name,
+		category: <span className={styles.category}>{category}</span>,
+		price: price.format(pricePerDay),
+		action: (
+			<Button
+				aria-label={`Book ${name}`}
+				onClick={() => emit("item:selected", { id, name })}
+			>
+				Book
+			</Button>
+		),
+	}));
 
 	return (
-		<section aria-labelledby="catalog-heading">
-			<h2 id="catalog-heading">Catalog</h2>
-			<label id="filter-label" htmlFor="filter-inp">
-				Filter
-			</label>
-			<input
-				id="filter-inp"
+		<Card
+			title="Catalog"
+			meta={
+				<span aria-live="polite">
+					{visible.length === items.length
+						? `${items.length} items`
+						: `${visible.length} of ${items.length} items`}
+				</span>
+			}
+		>
+			<Input
+				label="Filter"
+				type="search"
+				placeholder="Name or category"
 				value={filter}
 				onChange={(e) => setFilter(e.target.value)}
+				className={styles.filter}
 			/>
-			<ul>
-				{items
-					.filter(
-						({ name, category }) =>
-							name.toLowerCase().includes(filter.toLowerCase()) ||
-							category.toLowerCase().includes(filter.toLowerCase()),
-					)
-					.map(({ id, name, category }) => (
-						<li key={id}>
-							{name} ({category}){" "}
-							<button
-								type="button"
-								aria-label={`Book ${name}`}
-								onClick={() => emit("item:selected", { id, name })}
-							>
-								Book
-							</button>
-						</li>
-					))}
-			</ul>
-		</section>
+			<Table
+				caption="Rental items"
+				hideCaption
+				columns={[
+					{ key: "name", header: "Item" },
+					{ key: "category", header: "Category" },
+					{ key: "price", header: "Per day", align: "end" },
+					{ key: "action", header: "Action", align: "end" },
+				]}
+				rows={rows}
+				empty={`No items match "${filter.trim()}".`}
+			/>
+		</Card>
 	);
 };
 

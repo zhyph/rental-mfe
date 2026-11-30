@@ -1,7 +1,8 @@
-import { type InputHTMLAttributes, useId } from "react";
+import { type ComponentProps, useId } from "react";
 import styles from "./Input.module.css";
 
-type Props = InputHTMLAttributes<HTMLInputElement> & {
+// ComponentProps includes ref, which React 19 passes as a normal prop.
+type Props = ComponentProps<"input"> & {
 	label: string;
 	/** Short help shown under the field and announced with it. */
 	hint?: string;

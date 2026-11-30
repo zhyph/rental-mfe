@@ -30,3 +30,9 @@ test("after unmount and remount, one emit reaches exactly one listener", () => {
 	expect(active()).toBe(1);
 	expect(screen.getByLabelText("Item")).toHaveProperty("value", "Drill");
 });
+
+test("item:selected moves focus to the first date", () => {
+	render(<App />);
+	selectDrill();
+	expect(document.activeElement).toBe(screen.getByLabelText("From"));
+});

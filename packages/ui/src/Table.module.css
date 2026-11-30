@@ -7,6 +7,7 @@
 	width: 100%;
 	border-collapse: collapse;
 	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
 }
 
 .caption {
@@ -65,9 +66,8 @@
 	background: var(--color-bg);
 }
 
-.table .numeric {
+.table .end {
 	text-align: end;
-	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
 

@@ -6,8 +6,8 @@ type Row = { id: string; [key: string]: ReactNode };
 type Column<T extends Row> = {
 	key: keyof T & string;
 	header: string;
-	/** Right-aligns the column and uses tabular figures. */
-	numeric?: boolean;
+	/** "end" for numbers and row actions. */
+	align?: "start" | "end";
 };
 
 type Props<T extends Row> = {
@@ -30,7 +30,7 @@ export function Table<T extends Row>({
 	empty = "Nothing to show.",
 }: Props<T>) {
 	const align = (column: Column<T>) =>
-		column.numeric ? styles.numeric : undefined;
+		column.align === "end" ? styles.end : undefined;
 	return (
 		<div className={styles.scroller}>
 			<table className={styles.table}>

@@ -1,8 +1,24 @@
 import { type EventMap, on } from "@rental/events";
-import { type FormEvent, useEffect, useState } from "react";
+import { Button, Card, Input, Table } from "@rental/ui";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import styles from "./App.module.css";
 import { type Booking, loadBookings, saveBooking } from "./storage";
 
 type Props = { listOnly?: boolean };
+
+const BookingTable = ({ bookings }: { bookings: Booking[] }) => (
+	<Table
+		caption="Saved bookings"
+		hideCaption
+		columns={[
+			{ key: "itemName", header: "Item" },
+			{ key: "from", header: "From" },
+			{ key: "to", header: "To" },
+		]}
+		rows={bookings}
+		empty="No bookings yet. Saved bookings appear here."
+	/>
+);
 
 const App = ({ listOnly = false }: Props) => {
 	const [bookings, setBookings] = useState(loadBookings);
@@ -11,8 +27,19 @@ const App = ({ listOnly = false }: Props) => {
 	const [to, setTo] = useState("");
 	const [saveFailed, setSaveFailed] = useState(false);
 
+	const fromRef = useRef<HTMLInputElement>(null);
+
 	// on() returns its unsubscribe, which is exactly the cleanup useEffect wants.
-	useEffect(() => on("item:selected", setItem), []);
+	// Moving focus to the first date answers the Book click: keyboard users
+	// skip the rest of the catalog, and on narrow screens the form scrolls in.
+	useEffect(
+		() =>
+			on("item:selected", (selected) => {
+				setItem(selected);
+				fromRef.current?.focus();
+			}),
+		[],
+	);
 
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -37,65 +64,62 @@ const App = ({ listOnly = false }: Props) => {
 		setTo("");
 	};
 
-	const list = (
-		<section aria-labelledby="bookings-heading">
-			<h2 id="bookings-heading">Bookings</h2>
-			{bookings.length === 0 ? (
-				<p>No bookings yet.</p>
-			) : (
-				<ul>
-					{bookings.map((b) => (
-						<li key={b.id}>
-							{b.itemName}: {b.from} to {b.to}
-						</li>
-					))}
-				</ul>
-			)}
-		</section>
+	const count = (
+		<span>
+			{bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
+		</span>
 	);
 
-	if (listOnly) return list;
+	if (listOnly) {
+		return (
+			<Card title="Saved bookings" meta={count}>
+				<BookingTable bookings={bookings} />
+			</Card>
+		);
+	}
 
 	return (
-		<div>
-			<form aria-labelledby="new-booking-heading" onSubmit={submit}>
-				<h2 id="new-booking-heading">New booking</h2>
-				<p>
-					<label htmlFor="booking-item">Item</label>{" "}
-					<input
-						id="booking-item"
+		<div className={styles.stack}>
+			<Card title="New booking">
+				<form className={styles.form} onSubmit={submit}>
+					<Input
+						label="Item"
 						value={item?.name ?? ""}
 						placeholder="Pick an item in the catalog"
 						readOnly
 					/>
-				</p>
-				<p>
-					<label htmlFor="booking-from">From</label>{" "}
-					<input
-						id="booking-from"
-						type="date"
-						value={from}
-						onChange={(e) => setFrom(e.target.value)}
-						required
-					/>
-				</p>
-				<p>
-					<label htmlFor="booking-to">To</label>{" "}
-					<input
-						id="booking-to"
-						type="date"
-						value={to}
-						min={from}
-						onChange={(e) => setTo(e.target.value)}
-						required
-					/>
-				</p>
-				{saveFailed && <p role="alert">Could not save the booking.</p>}
-				<button type="submit" disabled={!item}>
-					Save booking
-				</button>
-			</form>
-			{list}
+					<div className={styles.dates}>
+						<Input
+							ref={fromRef}
+							label="From"
+							type="date"
+							value={from}
+							onChange={(e) => setFrom(e.target.value)}
+							required
+						/>
+						<Input
+							label="To"
+							type="date"
+							value={to}
+							min={from}
+							onChange={(e) => setTo(e.target.value)}
+							required
+						/>
+					</div>
+					{saveFailed && (
+						<p role="alert" className={styles.error}>
+							Could not save the booking. This browser is blocking or out of
+							storage.
+						</p>
+					)}
+					<Button type="submit" variant="primary" disabled={!item}>
+						Save booking
+					</Button>
+				</form>
+			</Card>
+			<Card title="Bookings" meta={count}>
+				<BookingTable bookings={bookings} />
+			</Card>
 		</div>
 	);
 };

@@ -1,0 +1,81 @@
+.unavailable,
+.skeleton {
+	box-sizing: border-box;
+	min-height: 14rem;
+	padding: var(--space-5);
+	border: 1px dashed var(--color-border-strong);
+	border-radius: var(--radius-surface);
+}
+
+.unavailable {
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: var(--space-2);
+	background: var(--color-bg);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+
+.title::first-letter {
+	text-transform: uppercase;
+}
+
+.detail {
+	max-width: 42ch;
+	margin: 0 0 var(--space-2);
+	color: var(--color-text-muted);
+	font-size: var(--text-sm);
+	text-wrap: pretty;
+}
+
+.skeleton {
+	border-style: solid;
+	border-color: var(--color-border);
+	background: var(--color-surface);
+}
+
+.lines {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.lines span {
+	display: block;
+	height: 0.75rem;
+	border-radius: 2px;
+	background: var(--color-surface-sunken);
+}
+
+.lines .heading {
+	width: 35%;
+	height: 1.25rem;
+	margin-bottom: var(--space-2);
+}
+
+/* A slow pulse says "working" without drawing the eye; static when reduced. */
+@media (prefers-reduced-motion: no-preference) {
+	.lines span {
+		animation: pulse 1.6s ease-in-out infinite;
+	}
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.45;
+	}
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

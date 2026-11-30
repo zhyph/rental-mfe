@@ -3,13 +3,13 @@
 	{
 		"id": "2",
 		"name": "Projector",
-		"category": "Eletronic",
+		"category": "Electronics",
 		"pricePerDay": 110
 	},
 	{
 		"id": "3",
 		"name": "Notebook",
-		"category": "Eletronic",
+		"category": "Electronics",
 		"pricePerDay": 120
 	},
 	{ "id": "4", "name": "Shovel", "category": "Tools", "pricePerDay": 130 },
@@ -18,8 +18,8 @@
 	{
 		"id": "7",
 		"name": "Microphone",
-		"category": "Eletronic",
+		"category": "Electronics",
 		"pricePerDay": 160
 	},
-	{ "id": "8", "name": "Screen", "category": "Eletronic", "pricePerDay": 170 }
+	{ "id": "8", "name": "Screen", "category": "Electronics", "pricePerDay": 170 }
 ]
