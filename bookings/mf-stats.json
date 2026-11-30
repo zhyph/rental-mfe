@@ -1,0 +1,105 @@
+{
+  "id": "bookings",
+  "name": "bookings",
+  "metaData": {
+    "name": "bookings",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "@rental/bookings"
+    },
+    "remoteEntry": {
+      "name": "static/js/bookings.a7868302be.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "bookings",
+    "pluginVersion": "2.9.4",
+    "publicPath": "/rental-mfe/bookings/"
+  },
+  "shared": [
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "bookings:react-dom",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/b.2d883c1bce.js",
+            "static/js/async/y.96b8050fd6.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [],
+      "usedExports": [],
+      "fallback": ""
+    },
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "bookings:react",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/e.ebaef5454c.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [
+        "./App"
+      ],
+      "usedExports": [],
+      "fallback": ""
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "path": "./App",
+      "id": "bookings:App",
+      "name": "App",
+      "requires": [
+        "react"
+      ],
+      "file": "src/App.tsx",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_App.74db99d64d.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_App.5b9f9112fb.css"
+          ],
+          "async": []
+        }
+      }
+    }
+  ]
+}
