@@ -1,0 +1,61 @@
+.dialog {
+	box-sizing: border-box;
+	width: min(32rem, calc(100vw - 2 * var(--space-4)));
+	max-height: calc(100dvh - 2 * var(--space-4));
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-surface);
+	background: var(--color-surface);
+	color: var(--color-text);
+	box-shadow: var(--shadow-overlay);
+}
+
+.dialog::backdrop {
+	background: var(--backdrop);
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-4) var(--space-5);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+}
+
+.body {
+	padding: var(--space-5);
+}
+
+/* Opening is the one moment that moves: a short rise, no bounce. */
+@media (prefers-reduced-motion: no-preference) {
+	.dialog[open] {
+		animation: rise var(--duration-base) var(--ease-out);
+	}
+
+	.dialog[open]::backdrop {
+		animation: fade var(--duration-base) var(--ease-out);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}

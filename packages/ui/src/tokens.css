@@ -1,0 +1,151 @@
+/*
+ * Design tokens and page base for every Rental Desk app.
+ *
+ * Load this once per page: the shell imports it, and each remote imports it
+ * only in its standalone bootstrap, never from the exposed App. Components
+ * read these custom properties, so a remote mounted in the shell inherits
+ * the shell's tokens instead of injecting a second copy.
+ *
+ * Themes: light by default, dark from prefers-color-scheme. A data-theme
+ * attribute on any element forces a theme for that subtree (Storybook shows
+ * both side by side this way).
+ */
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+
+:root,
+[data-theme="light"] {
+	color-scheme: light;
+
+	--color-bg: #eef1f4;
+	--color-surface: #fbfcfd;
+	--color-surface-sunken: #e5e9ee;
+	--color-border: #d3d9e0;
+	--color-border-strong: #a3adba;
+	--color-text: #18202b;
+	--color-text-muted: #525e6d;
+	--color-accent: #f5c400;
+	--color-accent-hover: #ffd21f;
+	--color-on-accent: #18202b;
+	--color-accent-soft: #fff3bf;
+	--color-danger: #b42318;
+	--color-focus: #18202b;
+	--color-chrome: #18202b;
+	--color-on-chrome: #e6eaef;
+	--color-on-chrome-muted: #a9b4c2;
+
+	--shadow-raised:
+		0 1px 2px rgb(24 32 43 / 0.06), 0 2px 6px rgb(24 32 43 / 0.04);
+	--shadow-overlay: 0 16px 40px -12px rgb(24 32 43 / 0.35);
+	--backdrop: rgb(24 32 43 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+
+		--color-bg: #12161c;
+		--color-surface: #1a1f27;
+		--color-surface-sunken: #232933;
+		--color-border: #2f3743;
+		--color-border-strong: #4a5462;
+		--color-text: #e6eaef;
+		--color-text-muted: #9ca7b5;
+		--color-accent: #f5c400;
+		--color-accent-hover: #ffd21f;
+		--color-on-accent: #12161c;
+		--color-accent-soft: rgb(245 196 0 / 0.14);
+		--color-danger: #ff8f85;
+		--color-focus: #f5c400;
+		--color-chrome: #0c0f13;
+		--color-on-chrome: #e6eaef;
+		--color-on-chrome-muted: #9ca7b5;
+
+		--shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+		--shadow-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.7);
+		--backdrop: rgb(0 0 0 / 0.6);
+	}
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+
+	--color-bg: #12161c;
+	--color-surface: #1a1f27;
+	--color-surface-sunken: #232933;
+	--color-border: #2f3743;
+	--color-border-strong: #4a5462;
+	--color-text: #e6eaef;
+	--color-text-muted: #9ca7b5;
+	--color-accent: #f5c400;
+	--color-accent-hover: #ffd21f;
+	--color-on-accent: #12161c;
+	--color-accent-soft: rgb(245 196 0 / 0.14);
+	--color-danger: #ff8f85;
+	--color-focus: #f5c400;
+	--color-chrome: #0c0f13;
+	--color-on-chrome: #e6eaef;
+	--color-on-chrome-muted: #9ca7b5;
+
+	--shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.7);
+	--backdrop: rgb(0 0 0 / 0.6);
+}
+
+:root {
+	--font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Barlow Semi Condensed", var(--font-body);
+
+	/* 1.25 steps, fixed rem: product UI, not a fluid marketing scale. */
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-md: 1rem;
+	--text-lg: 1.25rem;
+	--text-xl: 1.5625rem;
+	--leading-tight: 1.2;
+	--leading-body: 1.5;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+
+	/* Controls are 4px, surfaces 8px. Nothing is pill-shaped. */
+	--radius-control: 4px;
+	--radius-surface: 8px;
+
+	--control-height: 2.5rem;
+	--focus-ring-width: 2px;
+	--focus-ring-offset: 2px;
+
+	--duration-fast: 120ms;
+	--duration-base: 180ms;
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-md);
+	line-height: var(--leading-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+}
+
+:focus-visible {
+	outline: var(--focus-ring-width) solid var(--color-focus);
+	outline-offset: var(--focus-ring-offset);
+}
