@@ -2,6 +2,7 @@ import "@rental/ui/tokens.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { reportWebVitals } from "./vitals";
 
 const rootEl = document.getElementById("root");
 if (rootEl) {
@@ -12,3 +13,5 @@ if (rootEl) {
 		</StrictMode>,
 	);
 }
+
+reportWebVitals();

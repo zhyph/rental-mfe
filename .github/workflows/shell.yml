@@ -34,6 +34,16 @@ jobs:
         env:
           PUBLIC_CATALOG_URL: https://${{ github.repository_owner }}.github.io/rental-mfe/catalog/mf-manifest.json
           PUBLIC_BOOKINGS_URL: https://${{ github.repository_owner }}.github.io/rental-mfe/bookings/mf-manifest.json
+      # Blocks the deploy if the built shell scores below 0.9 for accessibility.
+      # The shell's assets live under /rental-mfe/, so serve dist from that path.
+      # Remotes load from the live site; if they are down, the audited page shows
+      # the remote-unavailable state, which has to pass too.
+      - name: Lighthouse CI (accessibility)
+        working-directory: apps/shell
+        run: |
+          mkdir -p .lhci-site
+          cp -r dist .lhci-site/rental-mfe
+          pnpm dlx @lhci/cli@0.16.1 autorun
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -14,7 +14,8 @@
 		"@rental/ui": "workspace:*",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-router": "8.5.3"
+		"react-router": "8.5.3",
+		"web-vitals": "6.2.3"
 	},
 	"devDependencies": {
 		"@module-federation/rsbuild-plugin": "2.9.4",
