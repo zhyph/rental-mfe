@@ -12,6 +12,7 @@ export default defineConfig({
 			remotes: {
 				catalog: "catalog@http://localhost:3001/mf-manifest.json",
 			},
+			shareStrategy: "loaded-first",
 			shared: {
 				react: {
 					singleton: true,

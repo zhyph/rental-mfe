@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "rsbuild build",
+		"build": "tsc --noEmit && rsbuild build",
 		"dev": "rsbuild",
 		"preview": "rsbuild preview"
 	},
