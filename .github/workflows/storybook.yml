@@ -1,0 +1,40 @@
+name: storybook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/ui/**"
+      - ".github/workflows/storybook.yml"
+  workflow_dispatch:
+
+# Every app deploys to the same gh-pages branch; queue deploys, never run two at once.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm --filter @rental/ui test
+      # Asset paths are relative, so the same build works under /rental-mfe/storybook/.
+      - run: pnpm --filter @rental/ui build-storybook
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: packages/ui/storybook-static
+          destination_dir: storybook
+          # Keep the other apps' folders on gh-pages.
+          keep_files: true

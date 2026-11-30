@@ -11,7 +11,9 @@
 		"./tokens.css": "./src/tokens.css"
 	},
 	"scripts": {
-		"test": "tsc --noEmit && vitest run"
+		"test": "tsc --noEmit && vitest run",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build"
 	},
 	"peerDependencies": {
 		"react": "19.3.1",
@@ -22,6 +24,10 @@
 		"@fontsource/barlow-semi-condensed": "5.3.0"
 	},
 	"devDependencies": {
+		"@rsbuild/core": "2.3.5",
+		"@rsbuild/plugin-react": "2.1.1",
+		"@storybook/addon-a11y": "10.6.9",
+		"@storybook/react": "10.6.9",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/react": "16.3.3",
 		"@types/react": "19.3.0",
@@ -29,6 +35,8 @@
 		"jsdom": "31.0.1",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
+		"storybook": "10.6.9",
+		"storybook-react-rsbuild": "3.6.4",
 		"typescript": "7.0.2",
 		"vitest": "5.1.2"
 	}
