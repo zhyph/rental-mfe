@@ -1,0 +1,105 @@
+{
+  "id": "catalog",
+  "name": "catalog",
+  "metaData": {
+    "name": "catalog",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "@rental/catalog"
+    },
+    "remoteEntry": {
+      "name": "static/js/catalog.4952ab892e.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "catalog",
+    "pluginVersion": "2.9.4",
+    "publicPath": "/rental-mfe/catalog/"
+  },
+  "shared": [
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "catalog:react-dom",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/b.abc290139c.js",
+            "static/js/async/y.4e0f798c7e.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [],
+      "usedExports": [],
+      "fallback": ""
+    },
+    {
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "shareScope": "default",
+      "name": "react",
+      "version": "19.3.1",
+      "eager": false,
+      "id": "catalog:react",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/e.bda365a711.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [
+        "./App"
+      ],
+      "usedExports": [],
+      "fallback": ""
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "path": "./App",
+      "id": "catalog:App",
+      "name": "App",
+      "requires": [
+        "react"
+      ],
+      "file": "src/App.tsx",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_App.f0ef6f3629.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_App.545c96d767.css"
+          ],
+          "async": []
+        }
+      }
+    }
+  ]
+}

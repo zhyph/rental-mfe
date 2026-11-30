@@ -1,0 +1,91 @@
+{
+  "id": "catalog",
+  "name": "catalog",
+  "metaData": {
+    "name": "catalog",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "@rental/catalog"
+    },
+    "remoteEntry": {
+      "name": "static/js/catalog.4952ab892e.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "catalog",
+    "pluginVersion": "2.9.4",
+    "publicPath": "/rental-mfe/catalog/"
+  },
+  "shared": [
+    {
+      "id": "catalog:react-dom",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/b.abc290139c.js",
+            "static/js/async/y.4e0f798c7e.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": ""
+    },
+    {
+      "id": "catalog:react",
+      "name": "react",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "19.3.1",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/e.bda365a711.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": ""
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "id": "catalog:App",
+      "name": "App",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_App.f0ef6f3629.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_App.545c96d767.css"
+          ],
+          "async": []
+        }
+      },
+      "path": "./App"
+    }
+  ]
+}
