@@ -129,3 +129,7 @@ pnpm build
 - **Cross-app end-to-end tests.** Unit tests cover each app alone. A Playwright suite against the composed, deployed page would catch what they cannot: the event crossing two bundles, a shared-dependency mismatch, a remote's chunks loading from the wrong path.
 - **Replay for late subscribers.** The event bus is fire-and-forget, so bookings only hears selections while it is mounted. Keeping the last selection in the URL or in a shell-owned store would survive navigation.
 - **Real telemetry.** Web vitals and remote load failures go to the console today; they should go to an analytics or error-tracking service, tagged with the remote and its version.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
